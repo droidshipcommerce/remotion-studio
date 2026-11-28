@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "prestart": "node scripts/audio.cjs",
+    "prestart": "node scripts/audio.cjs && node scripts/tpred-audio.cjs",
     "start": "remotion studio src/index.jsx",
     "prerender": "node scripts/audio.cjs",
-    "render": "remotion render src/index.jsx ShopLaunch out/launch.mp4"
+    "render": "remotion render src/index.jsx ShopLaunch out/launch.mp4",
+    "prerender:tpred": "node scripts/tpred-audio.cjs",
+    "render:tpred": "remotion render src/index.jsx TPredOnboarding100 out/tpred-onboarding-100.mp4 --codec=h264"
   },
   "dependencies": {
     "remotion": "4.0.534",
