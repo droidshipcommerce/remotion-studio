@@ -1,0 +1,17 @@
+{
+  "name": "remotion-studio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "prestart": "node scripts/audio.cjs",
+    "start": "remotion studio src/index.jsx",
+    "prerender": "node scripts/audio.cjs",
+    "render": "remotion render src/index.jsx ShopLaunch out/launch.mp4"
+  },
+  "dependencies": {
+    "remotion": "4.0.534",
+    "@remotion/cli": "4.0.534",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}
