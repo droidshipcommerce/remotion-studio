@@ -1,15 +1,11 @@
 # TPredMarket — The World Is In Play
-60 seconds · 1080×1920 · 60 fps · H.264. Seven editable Remotion scenes. All product interfaces, charts and community comments are illustrative, not actual screenshots or live data. Brand is a provisional typeset wordmark; replace it with the approved logo before publishing. Original synthesized cinematic score and synchronized transition effects are generated locally with no third-party music.
+60 seconds · 1080×1920 · 60 fps · H.264. Seven editable Remotion scenes, original synthesized soundtrack and transition effects. Selected voice: ElevenLabs Matilda – Knowledgable, Professional (take 2, 48.76 seconds). No further voice generation is needed.
 
-## Render on a computer
-1. Download the generated ElevenLabs narration from https://elevenlabs.io/app/flows/IBg98EzK4qJd94itDhOf. Save it as public/narration.mp3 (create public if needed).
-2. Install Node 22 and FFmpeg. From this folder run npm install.
-3. Prepare narration: ffmpeg -y -i public/narration.mp3 -af "atempo=0.8856,adelay=300,apad" -t 60 public/narration-timed.mp3
-4. npm run render
-5. Output: out/tpredmarket.mp4. For visual studio: npm run studio. To preview with narration, switch hasNarration to true in Studio props after creating the timed audio.
+## One-time audio setup
+Download the selected Matilda take at https://elevenlabs.io/app/speech-synthesis/text-to-speech?historyItemId=sJt4kxSBOFUP8Kv6xFve and name it narration.mp3. Upload the MP3 to tpredmarket-film/public/narration.mp3 on main. That upload automatically triggers the render workflow. Alternatively set the Actions secret NARRATION_URL to the private, valid direct download URL for Matilda take 2, then run the workflow manually. The workflow downloads and commits the MP3 (requires write permission), so later renders do not need a secret. Never commit a signed URL. This is a public repository: the committed MP3 will be public.
 
-## Cloud render without local storage
-Use the repository Actions workflow Render TPredMarket Film. Create the repository Actions secret NARRATION_URL containing a valid, private, direct audio download URL (not a canvas page). Run the workflow manually and download the output artifact. Do not commit the audio or its signed URL into this public repository. The URL may expire. Workflow requires the account to allow Actions.
+## Render
+The workflow generates the original score, prepares the narration automatically, renders the 60-second composition, and uploads the MP4 as a workflow artifact. Once the audio is bundled, simply use Run workflow again. Locally, install Node 22 and FFmpeg, then run npm install and npm run render from this folder. Output: out/tpredmarket.mp4. npm run studio opens the editor. Narration preparation uses mild pitch-preserving tempo adjustment (0.92), initial silence and end padding.
 
 ## Review before release
-Check the placeholder wordmark and illustrative UI against actual brand assets. Verify voice pronunciation, timing and mobile safe margins. Captions are scene-level approximations, not word-aligned transcription. Verify advertising eligibility and real-money risk disclosure before posting. The composition has not been rendered or visually QA'd in the authoring environment due to restricted npm network access.
+All product interfaces, charts and community comments are illustrative, not actual screenshots or live data. Brand is a provisional typeset wordmark. Check against approved brand assets before publishing. Captions are approximate, not word-aligned. Check the narration timing, pronunciation, mobile safe margins, and applicable advertising eligibility. The composition has not been rendered or visually QA'd in the authoring environment.
