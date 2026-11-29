@@ -1,0 +1,21 @@
+{
+  "name": "tpredmarket-world-in-play",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "score": "node scripts/score.mjs",
+    "studio": "npm run score && remotion studio src/index.tsx",
+    "render": "npm run score && remotion render src/index.tsx TPredMarket out/tpredmarket.mp4 --codec=h264 --props=props.json",
+    "preview": "npm run score && remotion render src/index.tsx TPredMarket out/preview.mp4 --codec=h264 --scale=0.5"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.534",
+    "remotion": "4.0.534",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.8.3"
+  }
+}
