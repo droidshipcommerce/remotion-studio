@@ -1,0 +1,4 @@
+node_modules/
+public/score.wav
+public/narration*.mp3
+out/
