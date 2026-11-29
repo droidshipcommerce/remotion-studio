@@ -1,0 +1,35 @@
+name: Render TPredMarket Film
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: tpredmarket-film
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install
+      - name: Prepare audio
+        env:
+          NARRATION_URL: ${{ secrets.NARRATION_URL }}
+        run: |
+          set -e
+          test -n "$NARRATION_URL" || { echo "Add NARRATION_URL repository secret first"; exit 1; }
+          mkdir -p public
+          curl --fail --silent --show-error --location "$NARRATION_URL" --output public/narration.mp3
+          ffmpeg -y -i public/narration.mp3 -af "atempo=0.8856,adelay=300,apad" -t 60 public/narration-timed.mp3
+      - name: Render full HD vertical film
+        run: npm run render
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TPredMarket-The-World-Is-In-Play
+          path: tpredmarket-film/out/tpredmarket.mp4
+          if-no-files-found: error
