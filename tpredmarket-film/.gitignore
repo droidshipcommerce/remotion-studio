@@ -1,4 +1,4 @@
 node_modules/
 public/score.wav
-public/narration*.mp3
+public/narration-timed.mp3
 out/
