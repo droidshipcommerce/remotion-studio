@@ -1,8 +1,11 @@
 name: Render TPredMarket Film
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'tpredmarket-film/public/narration.mp3'
 permissions:
-  contents: read
+  contents: write
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -15,17 +18,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install dependencies
-        run: npm install
-      - name: Prepare audio
+      - name: Ensure Matilda narration is bundled
         env:
           NARRATION_URL: ${{ secrets.NARRATION_URL }}
         run: |
-          set -e
-          test -n "$NARRATION_URL" || { echo "Add NARRATION_URL repository secret first"; exit 1; }
+          set -euo pipefail
           mkdir -p public
-          curl --fail --silent --show-error --location "$NARRATION_URL" --output public/narration.mp3
-          ffmpeg -y -i public/narration.mp3 -af "atempo=0.8856,adelay=300,apad" -t 60 public/narration-timed.mp3
+          if [ ! -s public/narration.mp3 ]; then
+            test -n "$NARRATION_URL" || { echo "Upload the Matilda MP3 to tpredmarket-film/public/narration.mp3 or set NARRATION_URL once."; exit 1; }
+            curl --fail --silent --show-error --location "$NARRATION_URL" --output public/narration.mp3
+            ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 public/narration.mp3 | grep -qx mp3
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/narration.mp3
+            git commit -m "Bundle selected Matilda narration for TPredMarket"
+            git push origin HEAD
+          fi
+      - name: Install dependencies
+        run: npm install
       - name: Render full HD vertical film
         run: npm run render
       - uses: actions/upload-artifact@v4
